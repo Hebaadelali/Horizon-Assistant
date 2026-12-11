@@ -32,11 +32,187 @@ The application uses an agent-based workflow to decide which tools are needed to
 
 ### Architecture
 
-<img width="492" height="663" alt="image" src="https://github.com/user-attachments/assets/1c2beb65-e810-4554-b634-1f4a38621984" />
+```text
+                 User
+                  |
+          Streamlit Interface
+                  |
+             Assistant
+                  |
+             AI Agent
+                  |
+          LangGraph Workflow
+                  |
+       +----------+----------+
+       |          |          |
+   Company     Employee    Web Search
+   Knowledge    Records
+      RAG       (SQLite)
+       |
+   PDF Search
 
+          Support Tickets
+               |
+        Approval Required
+               |
+            SQLite
+```
 
 ### Agent Workflow
 
 The following graph illustrates the agent's workflow and how it interacts with the available tools to handle user requests.
 
-![Horizon Assistant Agent Workflow](outputs/agent_graph
+
+<img width="492" height="663" alt="image" src="https://github.com/user-attachments/assets/b3fd11cd-ac9b-4758-91e9-b7612c8f55c0" />
+
+
+### Project Structure
+
+```text
+Horizon-Assistant/
+│
+├── app.py
+├── .env.example
+├── requirements.txt
+├── requirements-dev.txt
+├── README.md
+│
+├── data/
+│   ├── Horizon_Company_Knowledge_Base.pdf
+│   ├── employees.csv
+│   └── problems.csv
+│
+├── outputs/
+│   ├── agent_graph.mmd
+│   └── agent_graph.png
+│
+├── src/
+│   ├── agent.py
+│   ├── database.py
+│   ├── export_graph.py
+│   ├── main.py
+│   ├── rag.py
+│   ├── service.py
+│   └── tools.py
+│
+└── tests/
+    ├── eval_retrieval.py
+    ├── retrieval_cases.json
+    ├── test_live.py
+    └── test_project.py
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+- A Groq API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Hebaadelali/Horizon-Assistant.git
+cd Horizon-Assistant
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file from the example.
+
+**Windows:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS or Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Add your Groq API key to `.env`:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+### 5. Run the Application
+
+Start the Streamlit web interface:
+
+```bash
+streamlit run app.py
+```
+
+Or use the terminal interface:
+
+```bash
+python src/main.py
+```
+
+On the first run, the application downloads the embedding model used for semantic search.
+
+## Running Tests
+
+Install the development dependencies:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+Run the offline test suite:
+
+```bash
+pytest -q
+```
+
+The project also includes retrieval evaluation scripts and test cases under `tests/`.
+
+## Data
+
+The repository includes sample company data for demonstration and testing:
+
+- `employees.csv`: Synthetic employee records.
+- `problems.csv`: Sample support ticket data.
+- `Horizon_Company_Knowledge_Base.pdf`: Company policies and internal reference information.
+
+The SQLite database is initialized locally from the available data when the application starts.
+
+## Security & Limitations
+
+- Employee access is restricted to the verified user's own record through the application tools.
+- Support tickets require explicit approval before they are saved.
+- Repeated failed sign-in attempts lock access for the current session.
+- Employee ID and full name matching is a demonstration-level verification mechanism, not production authentication.
+- The application does not currently use SSO or persistent account-level session lockout.
+- Employee information retrieved by the application is passed to the Groq model when generating a response. This should be considered before using real employee data.
+- Conversation history is session-based and is not retained after a restart.
+
+**Note:** This project is a working demonstration. The included employee data is synthetic and should not be treated as real company information.
