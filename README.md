@@ -1,32 +1,42 @@
 # Horizon Assistant
-Bilingual (Arabic / English) agent for HR, IT, Finance and company questions.
 
-## Run
-```bash
-python -m venv .venv
-.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-copy .env.example .env          # then add GROQ_API_KEY
-streamlit run app.py            # web UI  (terminal: python src/main.py)
-```
-Tests: `pip install -r requirements-dev.txt` then `pytest -q`.
+A bilingual company assistant for HR, IT, Finance, and general company-related questions. It uses an AI agent with retrieval-augmented generation (RAG) to answer questions from the company knowledge base, look up verified employee records, and handle support ticket requests.
 
-## Using the web app
-- Language: switch between English and Arabic in the sidebar. The whole page follows the choice.
-- Without signing in you can ask about company policies. Signing in (Employee ID + full name) unlocks your own record and support tickets.
-- **My tickets** in the sidebar lists the tickets you have submitted.
+The application supports both English and Arabic through a Streamlit interface, with an additional terminal-based chat option.
 
-## Architecture
-`app.py` / `src/main.py` → `src/service.py` (session, login, approval) → `src/agent.py` → `src/tools.py`
-→ `src/rag.py` (hybrid search over the PDF) · `src/database.py` (SQLite from `employees.csv`, tickets CSV)
+## Features
 
-## Safety
-- Personal tools take no employee ID: the program supplies the verified one.
-- Own record only, including for managers (knowledge base 3.13).
-- Tickets need explicit approval; identical open tickets are not duplicated.
-- 3 failed logins lock the session. Logs hold tool names and ticket IDs, not records.
+- **Bilingual interaction:** Ask questions in English or Arabic.
+- **Company knowledge search:** Retrieve relevant information from the internal company knowledge base.
+- **Employee records:** Access an employee's own leave balance, deductions, bonuses, department, and related information after verification.
+- **Support tickets:** Submit HR, IT, Finance, or general support requests with a review and approval step before saving.
+- **Web search:** Retrieve external information when a question is outside the company knowledge base.
+- **Session handling:** Support login, logout, new conversations, and a limit on failed sign-in attempts.
 
-## Known limitations
-- ID + name is not real authentication; production needs SSO. A page refresh resets the lockout.
-- A verified employee's record is sent to the Groq model to compose the answer.
-- Chat memory is lost on restart.
+## How It Works
+
+The application uses an agent-based workflow to decide which tools are needed to handle each question.
+
+- **LangGraph:** Manages the agent workflow.
+- **LangChain:** Connects the language model with the available tools.
+- **Groq API:** Provides language model inference.
+- **FastEmbed:** Generates embeddings for semantic search.
+- **SQLite:** Stores employee records and support tickets.
+- **Streamlit:** Provides the web interface.
+
+### Core Concepts
+
+- **Retrieval-Augmented Generation (RAG):** Retrieves relevant information from the company knowledge base to support responses.
+- **Tool Calling:** Allows the agent to interact with application tools and external services.
+- **Semantic Search:** Finds relevant knowledge base content using text embeddings.
+
+### Architecture
+
+<img width="492" height="663" alt="image" src="https://github.com/user-attachments/assets/1c2beb65-e810-4554-b634-1f4a38621984" />
+
+
+### Agent Workflow
+
+The following graph illustrates the agent's workflow and how it interacts with the available tools to handle user requests.
+
+![Horizon Assistant Agent Workflow](outputs/agent_graph
