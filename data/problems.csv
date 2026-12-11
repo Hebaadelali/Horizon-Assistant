@@ -1,0 +1,4 @@
+﻿ticket_id,employee_id,employee_name,department,problem_description,category,priority,status,submission_date
+HZ-0001,EMP001,Hassan Sabry,Finance,Employee inquiry about whether Horizon offers a gym membership benefit and the eligibility criteria.,HR,Low,Open,2026-12-11T01:45:30
+HZ-0002,EMP001,Hassan Sabry,Finance,Employee requests to change priority to High for inquiry about Horizon gym membership benefit and eligibility criteria.,HR,High,Open,2026-12-11T01:46:12
+HZ-0003,EMP002,Dina Badawi,Administration and Facilities,Employee Dina Badawi requests a 4-day sick leave starting tomorrow.,HR,High,Open,2026-12-11T03:14:24

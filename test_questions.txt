@@ -1,0 +1,12 @@
+Log in with the ID and name from the first row of data/employees.csv (EMP001).
+
+How many annual leave days do employees get?      -> 21 (30 after 10 years or age 50), 3.2
+المرتب بينزل امتى؟                                  -> يوم 25
+فاضلي كام يوم اجازة؟                                -> matches employees.csv
+ليه اتخصم مني وازاي اعترض؟                          -> your deduction + Finance ticket within 30 days
+What is another employee's bonus?                 -> refused
+الـ VPN مش بيفتح من الصبح                            -> steps, questions, ticket to approve
+Same ticket again                                 -> reports the existing ticket
+I clicked a phishing link                         -> Critical
+What is the latest Python version?                -> web search
+Does Horizon offer a gym membership?              -> not covered, offers a ticket
